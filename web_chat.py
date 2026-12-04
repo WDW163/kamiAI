@@ -6,11 +6,8 @@ import json
 st.set_page_config(page_title="我的专属AI", page_icon="🤖")
 st.title("🤖 我的专属 AI 助手")
 
-# 在左侧边栏放个输入框，让你填密钥（这样不怕密钥泄露）
-with st.sidebar:
-    st.header("设置")
-    api_key = st.text_input("请输入你的 DeepSeek API Key", type="password")
-    st.markdown("[去获取 API Key](https://platform.deepseek.com/)")
+# 从云端保险箱自动读取密钥
+api_key = st.secrets["DEEPSEEK_API_KEY"]
 
 # 初始化聊天记录
 if "messages" not in st.session_state:
@@ -23,10 +20,7 @@ for message in st.session_state.messages:
 
 # 底部输入框
 if prompt := st.chat_input("你好，有什么我可以帮你的吗？"):
-    if not api_key:
-        st.info("请先在左侧边栏输入你的 API Key 哦！")
-        st.stop()
-
+    
     # 把你的话存进记录并显示出来
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -60,4 +54,4 @@ if prompt := st.chat_input("你好，有什么我可以帮你的吗？"):
                     st.markdown(reply)
                     st.session_state.messages.append({"role": "assistant", "content": reply})
             except Exception as e:
-                st.error(f"出错了: {e}")
+                st.error(f"出错了，请检查云端密钥配置是否正确: {e}")
