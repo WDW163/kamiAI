@@ -9,6 +9,12 @@ st.title("🤖 我的专属 AI 助手")
 # 从云端保险箱自动读取密钥
 api_key = st.secrets["DEEPSEEK_API_KEY"]
 
+# 侧边栏控制面板
+with st.sidebar:
+    st.header("控制面板")
+    if st.button("🧹 清空聊天记录"):
+        st.session_state.messages = []
+        st.rerun()
 # 初始化聊天记录
 if "messages" not in st.session_state:
     st.session_state.messages = []
